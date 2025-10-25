@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<style>
+  /* Falange — oculta a frase da tela sem apagar nada */
+  span, p, div {
+    text-transform: none;
+  }
+  body * {
+    visibility: visible;
+  }
+  body *:has(> :where(span, p, div):contains("Vídeos realistas + audio de terror.")),
+  body *:contains("Vídeos realistas + audio de terror.") {
+    display: none !important;
+  }
+</style>
+
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Escapa de la Casa Encantada — Falange</title>
+<style>
+  :root{--bg:#090b10;--card:#101321;--muted:#a9b0c3;--accent:#8b5cf6;--accent-2:#22d3ee;--good:#10b981;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(80vw 80vh at 50% -10%, #161929 0%, var(--bg) 55%);color:#e8ecff;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+  .container{max-width:1000px;margin:0 auto;padding:24px}
+  header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 10px 30px rgba(139,92,246,.35)}
+  h1{font-size:clamp(20px,2.8vw,28px);margin:0}
+  .card{background:linear-gradient(180deg,#171a2b 0%,#0e1120 100%);border:1px solid rgba(255,255,255,.06);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45);overflow:hidden}
+  .pad{padding:20px}
+  .title{font-size:clamp(18px,2.2vw,22px);margin:0 0 6px;font-weight:800}
+  .subtitle{margin:0 0 16px;color:var(--muted)}
+  .choices{display:grid;gap:10px;margin-top:6px}
+  button{appearance:none;border:none;border-radius:12px;padding:14px 16px;font-weight:800;cursor:pointer;transition:.2s ease}
+  .btn{background:#23273a;color:#e8ecff;border:1px solid rgba(255,255,255,.08)}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18)}
+  .primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1020}
+  .good{background:linear-gradient(135deg,#10b981,#22d3ee);color:#0b1020}
+  input{width:100%;background:#0f1324;color:#e8ecff;border:1px solid rgba(255,255,255,.08);padding:12px 14px;border-radius:12px}
+  .footer{margin-top:16px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#0f1324;border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;font-size:.85rem;color:#c9cff0}
+  .hidden{display:none}
+  /* Cena com vídeo */
+  .hero{position:relative;height:min(46vh,420px);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0b0e19}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05) brightness(.85)}
+  .hero-overlay{position:absolute;inset:0;background:radial-gradient(100% 120% at 50% 0%,rgba(0,0,0,.15) 0%,rgba(0,0,0,.65) 70%),linear-gradient(180deg,rgba(9,12,24,.6) 0%,rgba(9,12,24,1) 100%)}
+  .hero-caption{position:absolute;left:16px;bottom:14px;background:rgba(6,9,20,.55);backdrop-filter:blur(4px);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);font-weight:700}
+  .flash{position:fixed;inset:0;background:rgba(255,255,255,0);pointer-events:none;transition:background .35s ease}
+  .shake{animation:shake .6s ease} @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+</style>
+
+<style>
+video#startVideo.bg-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;filter:brightness(.42) contrast(1.08) saturate(.9);opacity:1;transition:opacity .6s ease}
+video#startVideo.bg-video.fade{opacity:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 30% 10%,rgba(0,0,0,.35),rgba(0,0,0,.75));pointer-events:none}
+</style>
+<style>
+  /* Falange — oculta a legenda de localização da cena (ex.: "El dormitorio — ático") */
+  .scene .label, .scene-title, .scene-header, .badge, .scene-info {
+    display: none !important;
+  }
+</style>
+
+
+</head>
+<body>
+
+<!-- Falange: vídeo curto (2–3s) na tela inicial -->
+<video id="startVideo" class="bg-video" autoplay muted loop playsinline preload="auto">
+  <source src="media/start_casa.mp4" type="video/mp4">
+</video>
+
+<!-- Áudio de fundo (terror) -->
+<audio id="bgm" src="sounds/horror-playhouse-404813.mp3" loop preload="auto"></audio>
+
+  <div class="flash" id="flash"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><strong>F</strong></div>
+        <div>
+          <h1>Escapa de la Casa Encantada 👻</h1>
+          <div class="subtitle">Vídeos realistas + audio de terror.</div>
+        </div>
+      </div>
+      <div class="pill" id="player-pill">Jugador: —</div>
+    </header>
+
+    <!-- Start -->
+    <section id="start" class="card">
+      <div class="pad">
+        <h2 class="title">Antes de empezar…</h2>
+        <p class="subtitle">
+          Ingresa tus datos. Nada se envía a servidores — se guarda localmente.
+          <button id="testAudio" class="btn" style="padding:6px 10px;margin-left:8px">🔊 Probar</button>
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1 1 260px">
+            <label for="name">Nombre</label>
+            <input id="name" placeholder="Ej.: Ana García" autofocus />
+          </div>
+          <div style="flex:1 1 260px">
+            <label for="class">Turma</label>
+            <input id="class" placeholder="Ej.: 3ª serie — EJA" />
+          </div>
+        </div>
+        <div class="footer">
+          <span class="subtitle">Usa auriculares para mayor inmersión.</span>
+          <!-- fallback onclick garante que o clique funcione -->
+          <button class="primary" id="btnStart" onclick="startGame()">Comenzar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game -->
+    <section id="game" class="card hidden">
+      <div class="hero">
+        <video id="hero-video" autoplay muted loop playsinline></video>
+        <div class="hero-overlay"></div>
+        <div class="hero-caption" id="hero-cap">—</div>
+      </div>
+      <div class="pad">
+        <h3 class="title" id="scene-title"></h3>
+        <p class="subtitle" id="scene-text"></p>
+        <div class="choices" id="choices"></div>
+        <div class="footer">
+          <div class="subtitle">Progreso: <span id="progress">0</span> pasos</div>
+          <div>
+            <button class="btn" id="btnBack">⟲ Volver</button>
+            <button class="btn" id="btnRestart">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- End -->
+    <section id="end" class="card hidden">
+      <div class="pad">
+        <h2 class="title" id="end-title">¡Final!</h2>
+        <p class="subtitle" id="end-text"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="good" id="btnAgain">Jugar otra vez</button>
+          <button class="btn" id="btnExport">Exportar resultados (.txt)</button>
+        </div>
+        <div class="footer"><span class="subtitle">Juego offline, datos locales.</span></div>
+      </div>
+    </section>
+  </div>
+
+<script>
+/* ===== Salvaguarda global: se houver erro JS, avisa e não trava a troca de tela ===== */
+window.onerror = function(msg){ alert('Erro de script detectado: '+msg); };
+
+/* ===== Vídeos por cena (pode trocar por arquivos locais .mp4) ===== */
+const VIDEOS = {
+  start:{src:'media/dormitorio.mp4',cap:'Sección 1 — El dormitorio'},
+  sala:{src:'https://cdn.coverr.co/videos/coverr-living-room-8527/1080p.mp4',cap:'La sala'},
+  cocina:{src:'https://cdn.coverr.co/videos/coverr-kitchen-closeup-1087/1080p.mp4',cap:'La cocina'},
+  bano:{src:'https://cdn.coverr.co/videos/coverr-bathroom-mirror-7193/1080p.mp4',cap:'El baño'},
+  comedor:{src:'https://cdn.coverr.co/videos/coverr-dining-table-4939/1080p.mp4',cap:'El comedor'},
+  despensa:{src:'https://cdn.coverr.co/videos/coverr-storage-room-3461/1080p.mp4',cap:'La despensa'},
+  pasillo:{src:'https://cdn.coverr.co/videos/coverr-long-corridor-9706/1080p.mp4',cap:'El pasillo'},
+  estudio:{src:'https://cdn.coverr.co/videos/coverr-lamp-on-desk-6351/1080p.mp4',cap:'El cuarto de estudio'},
+  piso2:{src:'https://cdn.coverr.co/videos/coverr-stairs-up-9384/1080p.mp4',cap:'El segundo piso'},
+  patio:{src:'https://cdn.coverr.co/videos/coverr-night-garden-6250/1080p.mp4',cap:'El patio'},
+  jardin:{src:'https://cdn.coverr.co/videos/coverr-garden-trees-4353/1080p.mp4',cap:'El jardín'},
+  garaje:{src:'https://cdn.coverr.co/videos/coverr-open-garage-6372/1080p.mp4',cap:'El garaje'},
+  fin:{src:'https://cdn.coverr.co/videos/coverr-horror-hallway-3428/1080p.mp4',cap:'Fin de juego'},
+  'final-feliz':{src:'https://cdn.coverr.co/videos/coverr-sunrise-forest-1244/1080p.mp4',cap:'¡Final feliz!'}
+};
+
+/* ===== Nós da história ===== */
+const NODES = {
+  start:{id:'start' ,text:'Estás solo en tu casa... la luz se apaga y escuchas un ruido extraño.',choices:[
+  {label:'Bajar las escaleras hacia la sala del segundo piso', goto:'sala'},
+  {label:'Saltar por la ventana y caer en el jardín', goto:'jardin'}
+]},
+
+  sala:{id:'sala',title:'Sección 2 — La sala',text:'Todo está oscuro y escuchas pasos detrás de ti.',choices:[
+    {label:'Entrar en la cocina',goto:'cocina'},
+    {label:'Ir al baño',goto:'bano'},
+    {label:'Volver al dormitorio',goto:'start'}
+  ]},
+  cocina:{id:'cocina',title:'Sección 3 — La cocina',text:'La nevera se abre sola; los platos caen al suelo.',choices:[
+    {label:'Abrir la puerta del comedor',goto:'comedor'},
+    {label:'Caminar hacia la despensa',goto:'despensa'},
+    {label:'Regresar al dormitorio',goto:'start'},
+    {label:'Ir al baño',goto:'bano'}
+  ]},
+  bano:{id:'bano',title:'Sección 4 — El baño',text:'Las llaves del agua se abren solas; el espejo está empañado.',choices:[
+    {label:'Salir rápido al pasillo y entrar en la primera puerta',goto:'sala'},
+    {label:'Mirar fijamente el espejo',goto:'fin'},
+    {label:'Quedarse allí hasta mañana',goto:'fin'}
+  ]},
+  comedor:{id:'comedor',title:'Sección 5 — El comedor',text:'La mesa está puesta como si hubiera invitados invisibles.',choices:[
+    {label:'Abrir la puerta hacia el pasillo',goto:'pasillo'},
+    {label:'Sentarte en la silla',goto:'fin'},
+    {label:'Abrir la puerta hacia la despensa',goto:'despensa'},
+    {label:'Volver al baño',goto:'bano'}
+  ]},
+  despensa:{id:'despensa',title:'Sección 6 — La despensa',text:'Ruidos de cadenas y objetos que se mueven solos.',choices:[
+    {label:'Escapar por una puerta secreta al pasillo',goto:'pasillo'},
+    {label:'Buscar comida en los estantes',goto:'fin'}
+  ]},
+  pasillo:{id:'pasillo',title:'Sección 7 — El pasillo',text:'El pasillo es largo y estrecho. Hay varias puertas.',choices:[
+    {label:'Entrar en el cuarto de estudio',goto:'estudio'},
+    {label:'Subir al segundo piso',goto:'piso2'},
+    {label:'Regresar a la sala',goto:'sala'}
+  ]},
+  estudio:{id:'estudio',title:'Sección 8 — El cuarto de estudio',text:'Libros abiertos y una lámpara parpadeante.',choices:[
+    {label:'Salir por la puerta lateral al patio',goto:'patio'},
+    {label:'Abrir la ventana hacia el jardín',goto:'fin'},
+    {label:'Subir al segundo piso',goto:'piso2'},
+    {label:'Ir al comedor',goto:'comedor'}
+  ]},
+  piso2:{id:'piso2',title:'Sección 9 — El segundo piso',text:'Cuadros que siguen tus movimientos.',choices:[
+    {label:'Bajar al pasillo otra vez',goto:'pasillo'},
+    {label:'Entrar en el sótano',goto:'fin'},
+    {label:'Salir por la puerta lateral al patio',goto:'patio'},
+    {label:'Abrir la ventana hacia el jardín',goto:'fin'}
+  ]},
+  patio:{id:'patio',title:'Sección 10 — El patio',text:'Viento helado, plantas que se movem.',choices:[
+    {label:'Caminar hacia el garaje',goto:'garaje'},
+    {label:'Cruzar el jardín hasta la puerta principal',goto:'jardin'},
+    {label:'Entrar en el sótano',goto:'fin'}
+  ]},
+  jardin:{id:'jardin',title:'Sección 11 — El jardín',text:'Perros del vecino ladrando.',choices:[
+    {label:'Saltar la reja y a la calle',goto:'final-feliz'},
+    {label:'Entrar de nuevo en la casa',goto:'start'},
+    {label:'Ir al garaje para no morir',goto:'garaje'}
+  ]},
+  garaje:{id:'garaje',title:'Sección 12 — El garaje',text:'El coche está encendido solo.',choices:[
+    {label:'Abrir completamente el portón y salir a la calle',goto:'final-feliz'},
+    {label:'Cerrar la puerta y regresar al patio',goto:'patio'},
+    {label:'Salir al jardín',goto:'jardin'}
+  ]},
+  fin:{id:'fin',title:'❌ Fin de juego',text:'La casa te venció esta vez.',end:'bad'},
+  'final-feliz':{id:'final-feliz',title:'🎉 ¡Final feliz!',text:'¡Has escapado! Enhorabuena.',end:'good'}
+};
+
+/* ===== Áudio de terror (vento + batimentos + rangidos) ===== */
+let ctx, ambient, sfx, windNode, hbOsc, hbGain;
+function ensureAudio(){
+  if(ctx) return;
+  ctx = new (window.AudioContext||window.webkitAudioContext)();
+  ambient = ctx.createGain(); ambient.gain.value=0.18; ambient.connect(ctx.destination);
+  sfx = ctx.createGain(); sfx.gain.value=0.32; sfx.connect(ctx.destination);
+
+  // vento
+  const size=2*ctx.sampleRate, buf=ctx.createBuffer(1,size,ctx.sampleRate), ch=buf.getChannelData(0);
+  for(let i=0;i<size;i++) ch[i]=(Math.random()*2-1)*0.55;
+  windNode=ctx.createBufferSource(); windNode.buffer=buf; windNode.loop=true;
+  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=650;
+  const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=35;
+  windNode.connect(lp); lp.connect(hp); hp.connect(ambient); windNode.start();
+
+  // batimentos
+  hbOsc=ctx.createOscillator(); hbOsc.type='sine'; hbOsc.frequency.value=55;
+  hbGain=ctx.createGain(); hbGain.gain.value=0.00001; hbOsc.connect(hbGain); hbGain.connect(ambient); hbOsc.start();
+  (function loopHB(){const t=ctx.currentTime; hbGain.gain.setValueAtTime(0.00001,t); hbGain.gain.exponentialRampToValueAtTime(0.0025,t+0.02); hbGain.gain.exponentialRampToValueAtTime(0.00001,t+0.28); hbGain.gain.exponentialRampToValueAtTime(0.002,t+0.40); hbGain.gain.exponentialRampToValueAtTime(0.00001,t+0.70); setTimeout(loopHB,1200)})();
+  setInterval(()=>creak(), 6000+Math.random()*4000);
+}
+function creak(){ if(!ctx)return; const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=140; const g=ctx.createGain(); g.gain.value=0.0008; g.gain.exponentialRampToValueAtTime(0.00001,ctx.currentTime+0.5); const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=500; o.connect(bp); bp.connect(g); g.connect(sfx); o.start(); o.stop(ctx.currentTime+0.7); flash(0.05); }
+function boom(){ if(!ctx)return; const o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=160; const g=ctx.createGain(); g.gain.value=0.002; g.gain.exponentialRampToValueAtTime(0.00001,ctx.currentTime+0.6); o.connect(g); g.connect(sfx); o.start(); o.stop(ctx.currentTime+0.6); shake(); }
+function chime(){ if(!ctx)return; const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=520; const g=ctx.createGain(); g.gain.value=0.002; g.gain.exponentialRampToValueAtTime(0.00001,ctx.currentTime+0.5); o.connect(g); g.connect(sfx); o.start(); o.stop(ctx.currentTime+0.5); flash(0.08); }
+function click(){ if(!ctx)return; const o=ctx.createOscillator(); o.type='square'; o.frequency.value=260; const g=ctx.createGain(); g.gain.value=0.0016; g.gain.exponentialRampToValueAtTime(0.00001,ctx.currentTime+0.12); o.connect(g); g.connect(sfx); o.start(); o.stop(ctx.currentTime+0.12); }
+function flash(x){ const el=document.getElementById('flash'); el.style.background=`rgba(255,255,255,${x})`; setTimeout(()=>el.style.background='rgba(255,255,255,0)',60) }
+function shake(){ const el=document.querySelector('.hero'); el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),600); }
+
+/* ===== Estado / Render ===== */
+let history=[], steps=0;
+const $=s=>document.querySelector(s);
+function savePlayer(name,group){localStorage.setItem('falange_escape_player',JSON.stringify({name,group,playedAt:new Date().toISOString()}))}
+function loadPlayer(){try{return JSON.parse(localStorage.getItem('falange_escape_player'))}catch(e){return null}}
+function pill(){const p=loadPlayer(); $('#player-pill').textContent=p?.name?`Jugador: ${p.name} • ${p.group||'—'}`:'Jugador: —'}
+function show(id){['#start','#game','#end'].forEach(sel=>$(sel).classList.add('hidden')); $(id).classList.remove('hidden')}
+function setHero(key){const v=$('#hero-video'); const item=VIDEOS[key]||VIDEOS.start; v.src=item.src; v.play().catch(()=>{}); $('#hero-cap').textContent=item.cap||''}
+
+function render(id){
+  const node=NODES[id]; if(!node) return;
+  steps++; $('#progress').textContent=steps; history.push(id);
+  if(node.end){ show('#end'); $('#end-title').textContent=node.title; $('#end-text').textContent=node.text; setHero(id); if(node.end==='good') chime(); else boom(); return; }
+  show('#game'); setHero(id); $('#scene-title').textContent=node.title; $('#scene-text').textContent=node.text;
+  const box=$('#choices'); box.innerHTML=''; node.choices.forEach(ch=>{ const b=document.createElement('button'); b.className='btn'; b.textContent=ch.label; b.onclick=()=>{ click(); render(ch.goto) }; box.appendChild(b) });
+}
+function back(){ if(history.length<=1) return; history.pop(); const prev=history.pop(); steps=Math.max(0,steps-1); render(prev) }
+function restart(){ history=[]; steps=0; $('#progress').textContent='0'; render('start') }
+function exportTxt(){ const p=loadPlayer()||{name:'—',group:'—'}; const text=[`ESCAPA DE LA CASA ENCANTADA — FALANGE`,`Jugador: ${p.name} | Turma: ${p.group}`,`Fecha: ${new Date().toLocaleString()}`,`Pasos: ${steps}`,`Ruta: ${history.join(' -> ')}`].join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=`resultado_${Date.now()}.txt`; a.click(); }
+
+/* ===== Eventos ===== */
+function startGame(){
+  const name = $('#name').value.trim();
+  const group = $('#class').value.trim();
+
+  if(!name || !group){
+    alert('Por favor, escribe tu nombre y tu turma.');
+    (!name ? $('#name') : $('#class')).focus();
+    return;
+  }
+
+  savePlayer(name, group);
+  pill();
+
+  // toca a trilha de terror assim que o jogador clicar
+  try {
+    const bgm = document.getElementById('bgm');
+    if (bgm) {
+      bgm.volume = 0.6; // volume de 0 a 1
+      bgm.muted = false;
+      bgm.load();
+      const p = bgm.play();
+      if (p && typeof p.then === 'function') {
+        p.catch(()=> {
+          alert('O navegador bloqueou o áudio automático. Clique em qualquer lugar da página e tente novamente.');
+        });
+      }
+    }
+  } catch(e) {
+    console.log('Erro ao tocar o áudio:', e);
+  }
+
+  // ativa os sons ambientes do jogo
+  try { ensureAudio(); } catch(e) {}
+
+  // vai para o jogo
+  show('#game');
+  setTimeout(()=>render('start'), 0);
+}
+$('#btnStart').addEventListener('click', startGame);
+// 🔊 Ativa o áudio assim que o usuário clicar em qualquer lugar da tela inicial
+document.addEventListener('click', () => {
+  const bgm = document.getElementById('bgm');
+  if (bgm && bgm.paused) {
+    bgm.volume = 0.6; // volume inicial (0 a 1)
+    bgm.muted = false;
+    bgm.play().catch(() => {});
+  }
+}, { once: true });
+
+document.addEventListener('keydown',e=>{ if(e.key==='Enter' && !$('#start').classList.contains('hidden')) startGame() });
+$('#testAudio').addEventListener('click',()=>{ try{ ensureAudio(); creak(); }catch(e){} });
+$('#btnBack').addEventListener('click', back);
+$('#btnRestart').addEventListener('click', restart);
+$('#btnAgain').addEventListener('click', restart);
+$('#btnExport').addEventListener('click', exportTxt);
+
+// Prefill
+(function(){const p=loadPlayer(); if(p){ $('#name').value=p.name||''; $('#class').value=p.group||''; pill(); }})();
+</script>
+
+<script>
+(function(){
+  var v = document.getElementById('startVideo');
+  if(!v) return;
+  function hideStartVideo(){
+    try{ v.classList.add('fade'); setTimeout(function(){try{v.pause();v.currentTime=0;v.style.display='none';}catch(e){}},650);}catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target; if(!t) return;
+    var text=(t.innerText||t.textContent||'').toLowerCase();
+    if(/comenzar|começar|iniciar|start|jugar/.test(text)) hideStartVideo();
+  }, true);
+  window.addEventListener('hashchange', function(){
+    if(location.hash && /game|dormitorio|sala|cocina|inicio/.test(location.hash.toLowerCase())) hideStartVideo();
+  });
+  setTimeout(hideStartVideo, 20000);
+})();
+</script>
+<script>
+// tenta tocar ao carregar; se o navegador bloquear, ativa no 1º gesto (digitar/clicar/toque)
+(function(){
+  const VOLUME_INICIAL = 0.6;
+
+  function tryPlay() {
+    const bgm = document.getElementById('bgm');
+    if (!bgm) return;
+    bgm.volume = VOLUME_INICIAL;
+    bgm.muted = false;
+    const p = bgm.play();
+    if (p && typeof p.then === 'function') {
+      return p.catch(()=>{ /* bloqueado, sem problema */ });
+    }
+  }
+
+  // tenta ao carregar a página
+  window.addEventListener('load', () => { tryPlay(); });
+
+  // se foi bloqueado, roda no primeiro gesto do usuário (inclusive TECLA ao digitar)
+  function startOnFirstGesture() {
+    tryPlay();
+    // remove os listeners depois da 1ª tentativa, para não repetir
+    ['pointerdown','keydown','touchstart'].forEach(evt =>
+      window.removeEventListener(evt, startOnFirstGesture, true)
+    );
+  }
+  ['pointerdown','keydown','touchstart'].forEach(evt =>
+    window.addEventListener(evt, startOnFirstGesture, true)
+  );
+})();
+</script>
+<script>
+// Oculta qualquer elemento que contenha exatamente esta frase (sem alterar o resto do jogo)
+(function hideTagline(){
+  const TARGET = "Vídeos realistas + audio de terror.";
+  function run(){
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    while (walker.nextNode()) {
+      const t = walker.currentNode;
+      if ((t.nodeValue || "").trim() === TARGET || (t.nodeValue || "").includes(TARGET)) {
+        hits.push(t);
+      }
+    }
+    hits.forEach(t => {
+      const el = t.parentElement;
+      // esconde o contêiner imediato e, se existir, um contêiner maior típico de legenda
+      (el.closest(".hero-caption, .tagline, header p, header .subtitle") || el).style.display = "none";
+    });
+  }
+  run();
+  // se o jogo recriar o cabeçalho dinamicamente, tenta de novo
+  new MutationObserver(run).observe(document.body, {childList:true,subtree:true});
+})();
+</script>
+
+</body>
+</html>
